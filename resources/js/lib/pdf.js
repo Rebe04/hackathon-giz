@@ -1,6 +1,7 @@
 import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
 import { AVISO_IA } from './aptitud';
+import { parseMarkdown, spansAText } from './markdown';
 
 const VERDE = [26, 122, 26];
 
@@ -114,13 +115,46 @@ export async function exportarInformePDF({
         doc.setFontSize(12);
         doc.text('Diagnóstico generado', margin, y);
         y += 16;
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(10.5);
         doc.setTextColor(30, 30, 30);
-        informeTexto.split(/\n+/).forEach((parrafo) => {
-            const p = parrafo.trim();
-            if (p === '') return;
-            doc.splitTextToSize(p, contentW).forEach((ln) => {
+        // Renderiza el markdown como bloques (encabezados en negrita, listas y
+        // párrafos), igual que en pantalla, en vez de volcar los asteriscos crudos.
+        parseMarkdown(informeTexto).forEach((b) => {
+            const texto = spansAText(b.spans);
+            if (texto === '') return;
+
+            if (b.type === 'heading') {
+                y += 4;
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(11);
+                doc.setTextColor(...VERDE);
+                doc.splitTextToSize(texto, contentW).forEach((ln) => {
+                    saltoSiHaceFalta(15);
+                    doc.text(ln, margin, y);
+                    y += 15;
+                });
+                doc.setTextColor(30, 30, 30);
+                y += 2;
+                return;
+            }
+
+            if (b.type === 'ordered' || b.type === 'bullet') {
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(10.5);
+                const marca = `${b.marker} `;
+                const sangria = doc.getTextWidth(marca);
+                doc.splitTextToSize(texto, contentW - sangria - 6).forEach((ln, idx) => {
+                    saltoSiHaceFalta(14);
+                    if (idx === 0) doc.text(marca, margin + 4, y);
+                    doc.text(ln, margin + 4 + sangria, y);
+                    y += 14;
+                });
+                y += 2;
+                return;
+            }
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(10.5);
+            doc.splitTextToSize(texto, contentW).forEach((ln) => {
                 saltoSiHaceFalta(14);
                 doc.text(ln, margin, y);
                 y += 14;
