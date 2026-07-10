@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { MapContainer, TileLayer, GeoJSON, CircleMarker, Popup, useMap } from 'react-leaflet';
+import { useEffect, useMemo, useRef } from 'react';
+import { MapContainer, TileLayer, GeoJSON, CircleMarker, Circle, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import { colorDeAptitud } from '@/lib/aptitud';
 
@@ -60,21 +60,14 @@ function MarcaConTarjeta({ center, titulo, ventajas, esPredio }) {
 export default function MapaVeredas({
     actividad,
     veredas,
+    aptitud,
     veredaSeleccionada,
     onSeleccionarVereda,
     predioMarca,
+    huella,
     tarjetaTitulo,
     ventajas = [],
 }) {
-    const [aptitud, setAptitud] = useState(null);
-
-    useEffect(() => {
-        if (!actividad) return;
-        setAptitud(null);
-        fetch(`/storage/geo/aptitud_${actividad}.geojson`)
-            .then((r) => r.json()).then(setAptitud).catch(() => setAptitud(null));
-    }, [actividad]);
-
     const featureSel = useMemo(() => {
         if (!veredas || !veredaSeleccionada) return null;
         return veredas.features.find((f) => f.properties.codigo_ver === veredaSeleccionada) || null;
@@ -123,6 +116,13 @@ export default function MapaVeredas({
                         layer.bindTooltip(f.properties.nombre_ver);
                         layer.on('click', () => onSeleccionarVereda?.(f.properties));
                     }}
+                />
+            )}
+            {huella && (
+                <Circle
+                    center={[huella.lat, huella.lng]}
+                    radius={huella.radioM}
+                    pathOptions={{ color: '#ff2d20', weight: 1, dashArray: '5 4', fillColor: '#ff2d20', fillOpacity: 0.1 }}
                 />
             )}
             {ancla && (

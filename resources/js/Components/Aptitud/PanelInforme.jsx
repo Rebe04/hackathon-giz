@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { fetchPredio, generarInforme, ventajasDe, AVISO_IA, ACTIVIDADES } from '@/lib/aptitud';
+import Markdown from '@/Components/Markdown';
 
 const sanitizar = (s) => String(s).replace(/[^\w.-]+/g, '_');
 
-export default function PanelInforme({ actividad, vereda, detalle, onPredioEncontrado }) {
+export default function PanelInforme({ actividad, vereda, detalle, aptitudEstimada, onPredioEncontrado }) {
     const [predioId, setPredioId] = useState('');
     const [predio, setPredio] = useState(null);
     const [informe, setInforme] = useState('');
@@ -34,7 +35,17 @@ export default function PanelInforme({ actividad, vereda, detalle, onPredioEncon
 
     const pedirInforme = (nivel, id) => {
         setCargando(true); setError(''); setInforme('');
-        generarInforme({ actividad, nivel, id })
+        const payload = { actividad, nivel, id };
+        // Adjunta el estimado por huella para que el informe lo cite (solo predio).
+        if (nivel === 'predio' && aptitudEstimada?.clases) {
+            payload.aptitud_estimada = {
+                clases: aptitudEstimada.clases,
+                dominante: aptitudEstimada.dominante,
+                area_ha: aptitudEstimada.areaHa,
+                radio_m: aptitudEstimada.radioM,
+            };
+        }
+        generarInforme(payload)
             .then((d) => setInforme(d.respuesta))
             .catch((e) => setError(e?.response?.data?.error || 'No se pudo generar el informe.'))
             .finally(() => setCargando(false));
@@ -147,7 +158,7 @@ export default function PanelInforme({ actividad, vereda, detalle, onPredioEncon
 
             {informe && (
                 <div className="mt-2">
-                    <div className="whitespace-pre-wrap rounded bg-gray-50 p-3 text-sm text-gray-800">{informe}</div>
+                    <Markdown text={informe} className="rounded bg-gray-50 p-3 text-sm text-gray-800" />
                     <button type="button" onClick={descargarPDF} disabled={exportando}
                             className="mt-2 w-full rounded bg-red-600 px-3 py-2 text-sm font-medium text-white disabled:opacity-50">
                         {exportando ? 'Generando PDF…' : '⬇ Descargar informe en PDF'}
