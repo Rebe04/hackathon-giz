@@ -41,4 +41,14 @@ return [
         'timeout' => (int) env('OLLAMA_TIMEOUT', 45),
     ],
 
+    'socrata' => [
+        'base_url' => env('SOCRATA_BASE_URL', 'https://www.datos.gov.co'),
+        'app_token' => env('SOCRATA_APP_TOKEN'),
+        'datasets' => [
+            'cacao' => ['id' => 'jdjx-qer4', 'scope' => 'nacional'],
+            'cerdos' => ['id' => 'xx9f-77ru', 'scope' => 'nacional'],
+            'platano' => ['id' => 's677-e5cz', 'scope' => 'meta'],
+        ],
+    ],
+
 ];
