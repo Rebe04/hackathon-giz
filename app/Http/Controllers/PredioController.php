@@ -28,7 +28,7 @@ final class PredioController extends Controller
             $query = Predio::query();
 
             if ($vereda === self::URBANO) {
-                $query->whereNull('vereda_sector');
+                $query->where('zona_predial', self::URBANO);
             } elseif ($vereda !== null) {
                 $query->where('vereda_sector', $vereda);
             }
@@ -49,6 +49,7 @@ final class PredioController extends Controller
                     'codigo_catastral' => $p->codigo_catastral,
                     'direccion' => $p->direccion,
                     'vereda_sector' => $p->vereda_sector,
+                    'zona_predial' => $p->zona_predial,
                     'tipo_suelo' => $p->tipo_suelo,
                     'area_terreno' => (float) $p->area_terreno,
                     'avaluo_catastral' => (float) $p->avaluo_catastral,
