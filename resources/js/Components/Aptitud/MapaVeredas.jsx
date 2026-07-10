@@ -1,21 +1,71 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { MapContainer, TileLayer, GeoJSON, CircleMarker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import { colorDeAptitud } from '@/lib/aptitud';
 
 const CENTRO_SAN_MARTIN = [3.7, -73.7];
 
-function CentrarEnVereda({ feature }) {
+// Centra el mapa: en la vereda si hay una seleccionada; si no, en el punto.
+function CentrarMapa({ feature, punto }) {
     const map = useMap();
     useEffect(() => {
-        if (!feature) return;
-        const bounds = L.geoJSON(feature).getBounds();
-        if (bounds.isValid()) map.fitBounds(bounds, { padding: [24, 24] });
-    }, [feature, map]);
+        if (feature) {
+            const bounds = L.geoJSON(feature).getBounds();
+            if (bounds.isValid()) map.fitBounds(bounds, { padding: [24, 24] });
+        } else if (punto) {
+            map.setView(punto, 14);
+        }
+    }, [feature, punto, map]);
     return null;
 }
 
-export default function MapaVeredas({ actividad, veredas, veredaSeleccionada, onSeleccionarVereda, predioMarca }) {
+// Marca del predio/vereda con una tarjeta (Popup) que se abre automáticamente.
+function MarcaConTarjeta({ center, titulo, ventajas, esPredio }) {
+    const ref = useRef(null);
+    useEffect(() => {
+        const marca = ref.current;
+        if (!marca) return undefined;
+        const t = setTimeout(() => marca.openPopup(), 0);
+        return () => clearTimeout(t);
+    }, [center, titulo, ventajas]);
+
+    return (
+        <CircleMarker
+            ref={ref}
+            center={center}
+            radius={9}
+            pathOptions={{ color: '#fff', weight: 2, fillColor: '#ff2d20', fillOpacity: 0.95 }}
+        >
+            <Popup autoClose={false} closeOnClick={false} maxWidth={260}>
+                <div className="text-[13px] leading-snug">
+                    <div className="mb-1 font-semibold text-gray-900">{titulo}</div>
+                    {ventajas.length ? (
+                        <ul className="ml-4 list-disc space-y-0.5 text-gray-700">
+                            {ventajas.map((v, i) => (
+                                <li key={i}>{v}</li>
+                            ))}
+                        </ul>
+                    ) : (
+                        <div className="text-gray-500">Sin datos de aptitud para esta selección.</div>
+                    )}
+                    {esPredio && (
+                        <div className="mt-1 italic text-gray-400">Ubicación estimada dentro de la vereda.</div>
+                    )}
+                </div>
+            </Popup>
+        </CircleMarker>
+    );
+}
+
+export default function MapaVeredas({
+    actividad,
+    veredas,
+    veredaSeleccionada,
+    onSeleccionarVereda,
+    predioMarca,
+    tarjetaTitulo,
+    ventajas = [],
+}) {
     const [aptitud, setAptitud] = useState(null);
 
     useEffect(() => {
@@ -30,17 +80,24 @@ export default function MapaVeredas({ actividad, veredas, veredaSeleccionada, on
         return veredas.features.find((f) => f.properties.codigo_ver === veredaSeleccionada) || null;
     }, [veredas, veredaSeleccionada]);
 
-    const marcaCentro = useMemo(() => {
-        if (!featureSel || !predioMarca) return null;
-        const c = L.geoJSON(featureSel).getBounds().getCenter();
-        return [c.lat, c.lng];
-    }, [featureSel, predioMarca]);
+    // Ancla de la tarjeta: coord real del predio si existe; si no, centro de la vereda.
+    const ancla = useMemo(() => {
+        if (predioMarca && predioMarca.lat != null && predioMarca.lng != null) {
+            return [predioMarca.lat, predioMarca.lng];
+        }
+        if (featureSel) {
+            const c = L.geoJSON(featureSel).getBounds().getCenter();
+            return [c.lat, c.lng];
+        }
+        return null;
+    }, [predioMarca, featureSel]);
 
     return (
         <MapContainer center={CENTRO_SAN_MARTIN} zoom={10} className="h-full w-full" scrollWheelZoom>
             <TileLayer
                 attribution='&copy; OpenStreetMap'
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                crossOrigin="anonymous"
             />
             {aptitud && (
                 <GeoJSON
@@ -68,22 +125,15 @@ export default function MapaVeredas({ actividad, veredas, veredaSeleccionada, on
                     }}
                 />
             )}
-            {marcaCentro && (
-                <CircleMarker
-                    center={marcaCentro}
-                    radius={9}
-                    pathOptions={{ color: '#fff', weight: 2, fillColor: '#ff2d20', fillOpacity: 0.95 }}
-                >
-                    <Popup>
-                        <strong>{predioMarca.codigo_catastral}</strong>
-                        <br />
-                        Ubicación aproximada: centro de la vereda {featureSel?.properties?.nombre_ver}.
-                        <br />
-                        <em>Los predios del catastro anonimizado no tienen coordenadas exactas.</em>
-                    </Popup>
-                </CircleMarker>
+            {ancla && (
+                <MarcaConTarjeta
+                    center={ancla}
+                    titulo={tarjetaTitulo || 'Selección'}
+                    ventajas={ventajas}
+                    esPredio={!!(predioMarca && predioMarca.lat != null)}
+                />
             )}
-            <CentrarEnVereda feature={featureSel} />
+            <CentrarMapa feature={featureSel} punto={ancla} />
         </MapContainer>
     );
 }

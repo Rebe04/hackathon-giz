@@ -36,11 +36,14 @@ it('devuelve un predio con su vereda', function () {
         'direccion' => 'LAS MILPAS VDA PINALITO', 'zona_predial' => 'rural',
         'vereda_normalizada' => 'Piñalito', 'codigo_ver' => '50689001',
         'tipo_suelo' => 'Agropecuario', 'area_terreno' => 50000, 'avaluo_catastral' => 1000,
+        'latitud' => 3.7586770, 'longitud' => -73.6685636,
     ]);
 
     $this->getJson("/api/predio/{$p->id}?actividad=cacao")
         ->assertOk()
         ->assertJsonPath('predio.vereda_normalizada', 'Piñalito')
+        ->assertJsonPath('predio.latitud', 3.758677)
+        ->assertJsonPath('predio.longitud', -73.6685636)
         ->assertJsonPath('vereda.codigo_ver', '50689001');
 });
 

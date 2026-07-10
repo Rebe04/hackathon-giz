@@ -64,6 +64,8 @@ final class AptitudController extends Controller
                 'tipo_suelo' => $predio->tipo_suelo,
                 'area_terreno' => (float) $predio->area_terreno,
                 'avaluo_catastral' => (float) $predio->avaluo_catastral,
+                'latitud' => $predio->latitud !== null ? (float) $predio->latitud : null,
+                'longitud' => $predio->longitud !== null ? (float) $predio->longitud : null,
             ],
             'vereda' => $vereda,
         ]);

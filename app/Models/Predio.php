@@ -25,6 +25,8 @@ final class Predio extends Model
         'zona_predial',
         'vereda_normalizada',
         'codigo_ver',
+        'latitud',
+        'longitud',
     ];
 
     /**
@@ -35,6 +37,8 @@ final class Predio extends Model
     protected $casts = [
         'area_terreno' => 'decimal:2',
         'avaluo_catastral' => 'decimal:2',
+        'latitud' => 'decimal:7',
+        'longitud' => 'decimal:7',
     ];
 
     /**

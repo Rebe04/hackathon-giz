@@ -1,21 +1,20 @@
 import { useEffect, useState } from 'react';
-import { fetchVereda, fetchPredio, generarInforme } from '@/lib/aptitud';
+import { fetchPredio, generarInforme, ventajasDe, AVISO_IA, ACTIVIDADES } from '@/lib/aptitud';
 
-export default function PanelInforme({ actividad, vereda, onPredioEncontrado }) {
-    const [detalle, setDetalle] = useState(null);
+const sanitizar = (s) => String(s).replace(/[^\w.-]+/g, '_');
+
+export default function PanelInforme({ actividad, vereda, detalle, onPredioEncontrado }) {
     const [predioId, setPredioId] = useState('');
     const [predio, setPredio] = useState(null);
     const [informe, setInforme] = useState('');
     const [cargando, setCargando] = useState(false);
+    const [exportando, setExportando] = useState(false);
     const [error, setError] = useState('');
 
+    // Al cambiar de vereda o actividad, el informe previo ya no aplica.
     useEffect(() => {
-        setInforme(''); setError('');
-        if (vereda?.codigo_ver) {
-            fetchVereda(vereda.codigo_ver, actividad).then(setDetalle).catch(() => setDetalle(null));
-        } else {
-            setDetalle(null);
-        }
+        setInforme('');
+        setError('');
     }, [vereda, actividad]);
 
     const buscarPredio = () => {
@@ -41,6 +40,55 @@ export default function PanelInforme({ actividad, vereda, onPredioEncontrado }) 
             .finally(() => setCargando(false));
     };
 
+    // Arma el contexto del PDF según lo que esté seleccionado ahora.
+    const contextoPDF = () => {
+        if (predio?.predio) {
+            return {
+                titulo: `Predio ${predio.predio.codigo_catastral}`,
+                subtitulo: [predio.predio.direccion, predio.predio.zona_predial].filter(Boolean).join(' · '),
+                ventajas: ventajasDe({ nivel: 'predio', actividad, aptitud: predio.vereda, predio: predio.predio }),
+                archivo: `informe-predio-${sanitizar(predio.predio.codigo_catastral)}.pdf`,
+            };
+        }
+        if (detalle) {
+            return {
+                titulo: `Vereda ${detalle.nombre_ver}`,
+                subtitulo: `Aptitud dominante: ${detalle.aptitud?.dominante || 'sin datos'}`,
+                ventajas: ventajasDe({ nivel: 'vereda', actividad, aptitud: detalle.aptitud, catastro: detalle.catastro }),
+                archivo: `informe-vereda-${sanitizar(detalle.nombre_ver)}.pdf`,
+            };
+        }
+        return {
+            titulo: 'Municipio de San Martín de los Llanos',
+            subtitulo: 'Informe general municipal',
+            ventajas: [],
+            archivo: 'informe-municipio.pdf',
+        };
+    };
+
+    const descargarPDF = async () => {
+        const fecha = new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' });
+        const actLabel = ACTIVIDADES.find((a) => a.id === actividad)?.label || actividad;
+        const ctx = contextoPDF();
+        setExportando(true);
+        try {
+            // jsPDF + html2canvas se cargan solo al exportar (chunk aparte).
+            const { exportarInformePDF } = await import('@/lib/pdf');
+            await exportarInformePDF({
+                titulo: ctx.titulo,
+                subtitulo: ctx.subtitulo,
+                metaLinea: `${actLabel} · ${fecha}`,
+                ventajas: ctx.ventajas,
+                informeTexto: informe,
+                archivo: ctx.archivo,
+            });
+        } catch (e) {
+            setError('No se pudo generar el PDF.');
+        } finally {
+            setExportando(false);
+        }
+    };
+
     return (
         <div className="mt-6 border-t pt-4">
             <h2 className="mb-1 text-sm font-semibold text-gray-700">Buscar predio</h2>
@@ -64,9 +112,9 @@ export default function PanelInforme({ actividad, vereda, onPredioEncontrado }) 
                     <div>{predio.predio.direccion} · {predio.predio.zona_predial}</div>
                     <div>Vereda: {predio.predio.vereda_normalizada || '—'}</div>
                     <div>Uso actual: {predio.predio.tipo_suelo} · {predio.predio.area_terreno} m²</div>
-                    {predio.predio.codigo_ver
-                        ? <div className="mt-1 text-green-700">📍 Ubicado en el mapa (nivel vereda).</div>
-                        : <div className="mt-1 text-amber-600">Sin vereda oficial DANE asignada: solo se analiza a nivel municipal.</div>}
+                    {predio.predio.latitud != null
+                        ? <div className="mt-1 text-green-700">📍 Georreferenciado en el mapa ({Number(predio.predio.latitud).toFixed(4)}, {Number(predio.predio.longitud).toFixed(4)}).</div>
+                        : <div className="mt-1 text-amber-600">Sin coordenadas: solo se analiza a nivel municipal.</div>}
                     <button type="button" disabled={cargando}
                             onClick={() => pedirInforme('predio', String(predio.predio.id))}
                             className="mt-2 rounded bg-green-700 px-3 py-1 text-white disabled:opacity-50">
@@ -96,7 +144,18 @@ export default function PanelInforme({ actividad, vereda, onPredioEncontrado }) 
 
             {cargando && <p className="text-sm text-gray-500">Generando informe con IA local…</p>}
             {error && <p className="text-sm text-red-600">{error}</p>}
-            {informe && <div className="whitespace-pre-wrap rounded bg-gray-50 p-3 text-sm text-gray-800">{informe}</div>}
+
+            {informe && (
+                <div className="mt-2">
+                    <div className="whitespace-pre-wrap rounded bg-gray-50 p-3 text-sm text-gray-800">{informe}</div>
+                    <button type="button" onClick={descargarPDF} disabled={exportando}
+                            className="mt-2 w-full rounded bg-red-600 px-3 py-2 text-sm font-medium text-white disabled:opacity-50">
+                        {exportando ? 'Generando PDF…' : '⬇ Descargar informe en PDF'}
+                    </button>
+                </div>
+            )}
+
+            <p className="mt-6 border-t pt-3 text-[11px] italic leading-snug text-gray-400">{AVISO_IA}</p>
         </div>
     );
 }

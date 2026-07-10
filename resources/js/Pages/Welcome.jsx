@@ -4,14 +4,16 @@ import MapaVeredas from '@/Components/Aptitud/MapaVeredas';
 import SelectorActividad from '@/Components/Aptitud/SelectorActividad';
 import SelectorVereda from '@/Components/Aptitud/SelectorVereda';
 import PanelInforme from '@/Components/Aptitud/PanelInforme';
-import { CLASES, colorDeAptitud } from '@/lib/aptitud';
+import { CLASES, colorDeAptitud, fetchVereda, ventajasDe } from '@/lib/aptitud';
 
 export default function Welcome({ veredasUrl, prediosTotal }) {
     const [actividad, setActividad] = useState('cacao');
     const [resumen, setResumen] = useState(null);
     const [veredasGeo, setVeredasGeo] = useState(null);
     const [vereda, setVereda] = useState(null); // {codigo_ver, nombre_ver}
-    const [predioMarca, setPredioMarca] = useState(null); // {codigo_catastral, codigo_ver}
+    const [predioMarca, setPredioMarca] = useState(null); // {codigo_catastral, codigo_ver, lat, lng}
+    const [predioData, setPredioData] = useState(null); // respuesta completa de /api/predio
+    const [detalle, setDetalle] = useState(null); // aptitud + catastro de la vereda seleccionada
 
     useEffect(() => {
         fetch(`/storage/geo/aptitud_${actividad}_resumen.json`)
@@ -21,6 +23,15 @@ export default function Welcome({ veredasUrl, prediosTotal }) {
     useEffect(() => {
         fetch(veredasUrl).then((r) => r.json()).then(setVeredasGeo).catch(() => setVeredasGeo(null));
     }, [veredasUrl]);
+
+    // Fuente única del detalle de vereda (lo consumen la tarjeta del mapa y el panel).
+    useEffect(() => {
+        if (vereda?.codigo_ver) {
+            fetchVereda(vereda.codigo_ver, actividad).then(setDetalle).catch(() => setDetalle(null));
+        } else {
+            setDetalle(null);
+        }
+    }, [vereda, actividad]);
 
     const listaVeredas = useMemo(() => {
         if (!veredasGeo?.features) return [];
@@ -32,24 +43,46 @@ export default function Welcome({ veredasUrl, prediosTotal }) {
     const seleccionarVereda = (v) => {
         setVereda(v);
         setPredioMarca(null);
+        setPredioData(null);
     };
 
     const cambiarActividad = (a) => {
         setActividad(a);
         setVereda(null);
         setPredioMarca(null);
+        setPredioData(null);
     };
 
-    // Un predio encontrado se ubica en el mapa al nivel de su vereda (no hay coordenadas exactas).
+    // Un predio encontrado se ubica en su coordenada real (dentro de su vereda);
+    // si además tiene vereda DANE, se resalta esa vereda en el mapa.
     const onPredioEncontrado = (d) => {
-        const codigoVer = d?.vereda?.codigo_ver ?? null;
-        if (codigoVer) {
-            setVereda({ codigo_ver: codigoVer, nombre_ver: d.predio.vereda_normalizada || d.vereda.nombre_ver });
-            setPredioMarca({ codigo_catastral: d.predio.codigo_catastral, codigo_ver: codigoVer });
-        } else {
-            setPredioMarca(null);
+        setPredioData(d);
+        const cv = d?.predio?.codigo_ver ?? null;
+        const lat = d?.predio?.latitud ?? null;
+        const lng = d?.predio?.longitud ?? null;
+        if (cv) {
+            setVereda({ codigo_ver: cv, nombre_ver: d.predio.vereda_normalizada || d.vereda?.nombre_ver });
         }
+        setPredioMarca(
+            lat != null && lng != null
+                ? { codigo_catastral: d.predio.codigo_catastral, codigo_ver: cv, lat, lng }
+                : null
+        );
     };
+
+    const ventajasMapa = useMemo(() => {
+        if (predioData?.predio) {
+            return ventajasDe({ nivel: 'predio', actividad, aptitud: predioData.vereda, predio: predioData.predio });
+        }
+        if (vereda && detalle) {
+            return ventajasDe({ nivel: 'vereda', actividad, aptitud: detalle.aptitud, catastro: detalle.catastro });
+        }
+        return [];
+    }, [predioData, vereda, detalle, actividad]);
+
+    const tarjetaTitulo = predioData?.predio
+        ? predioData.predio.codigo_catastral
+        : (detalle?.nombre_ver || vereda?.nombre_ver || 'Selección');
 
     return (
         <>
@@ -71,10 +104,12 @@ export default function Welcome({ veredasUrl, prediosTotal }) {
                             veredaSeleccionada={vereda?.codigo_ver}
                             onSeleccionarVereda={seleccionarVereda}
                             predioMarca={predioMarca}
+                            tarjetaTitulo={tarjetaTitulo}
+                            ventajas={ventajasMapa}
                         />
                     </div>
 
-                    <aside className="w-96 overflow-y-auto border-l bg-white p-4">
+                    <aside className="w-[30rem] overflow-y-auto border-l bg-white p-4">
                         <h2 className="mb-2 text-sm font-semibold text-gray-700">Aptitud municipal</h2>
                         {resumen ? (
                             <table className="w-full text-sm">
@@ -102,7 +137,12 @@ export default function Welcome({ veredasUrl, prediosTotal }) {
                             <SelectorVereda veredas={listaVeredas} valor={vereda?.codigo_ver} onSeleccionar={seleccionarVereda} />
                         </div>
 
-                        <PanelInforme actividad={actividad} vereda={vereda} onPredioEncontrado={onPredioEncontrado} />
+                        <PanelInforme
+                            actividad={actividad}
+                            vereda={vereda}
+                            detalle={detalle}
+                            onPredioEncontrado={onPredioEncontrado}
+                        />
                     </aside>
                 </div>
             </div>
