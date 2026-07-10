@@ -1,0 +1,677 @@
+{
+  "50689001": {
+    "nombre_ver": "ALTO RUBIANO",
+    "total_ha": 3764.8,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 1178.5,
+        "pct": 31.3
+      },
+      "Aptitud media": {
+        "ha": 2467.7,
+        "pct": 65.5
+      },
+      "Aptitud baja": {
+        "ha": 118.5,
+        "pct": 3.1
+      },
+      "No apta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud media"
+  },
+  "50689002": {
+    "nombre_ver": "PASCUALERA",
+    "total_ha": 2250.1,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 721.2,
+        "pct": 32.1
+      },
+      "Aptitud media": {
+        "ha": 496.8,
+        "pct": 22.1
+      },
+      "Aptitud baja": {
+        "ha": 1032,
+        "pct": 45.9
+      },
+      "No apta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud baja"
+  },
+  "50689003": {
+    "nombre_ver": "BAÑADERA",
+    "total_ha": 76.6,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Aptitud media": {
+        "ha": 76.6,
+        "pct": 100
+      },
+      "Aptitud baja": {
+        "ha": 0,
+        "pct": 0
+      },
+      "No apta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud media"
+  },
+  "50689004": {
+    "nombre_ver": "MERAY",
+    "total_ha": 3171.6,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 293.1,
+        "pct": 9.2
+      },
+      "Aptitud media": {
+        "ha": 2464.7,
+        "pct": 77.7
+      },
+      "Aptitud baja": {
+        "ha": 318.9,
+        "pct": 10.1
+      },
+      "No apta": {
+        "ha": 88.9,
+        "pct": 2.8
+      },
+      "Exclusión legal": {
+        "ha": 6,
+        "pct": 0.2
+      }
+    },
+    "dominante": "Aptitud media"
+  },
+  "50689005": {
+    "nombre_ver": "SANTA HELENA",
+    "total_ha": 5914.5,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 5850.9,
+        "pct": 98.9
+      },
+      "Aptitud media": {
+        "ha": 63.6,
+        "pct": 1.1
+      },
+      "Aptitud baja": {
+        "ha": 0,
+        "pct": 0
+      },
+      "No apta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud alta"
+  },
+  "50689006": {
+    "nombre_ver": "GUALAS BAJO HUMADEA",
+    "total_ha": 4502.5,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 2322.5,
+        "pct": 51.6
+      },
+      "Aptitud media": {
+        "ha": 1918.4,
+        "pct": 42.6
+      },
+      "Aptitud baja": {
+        "ha": 179.5,
+        "pct": 4
+      },
+      "No apta": {
+        "ha": 82.1,
+        "pct": 1.8
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud alta"
+  },
+  "50689007": {
+    "nombre_ver": "ALTA MIRA",
+    "total_ha": 7118.2,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 5892.2,
+        "pct": 82.8
+      },
+      "Aptitud media": {
+        "ha": 1165.2,
+        "pct": 16.4
+      },
+      "Aptitud baja": {
+        "ha": 60.9,
+        "pct": 0.9
+      },
+      "No apta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud alta"
+  },
+  "50689008": {
+    "nombre_ver": "RINCON DE BOLIVAR",
+    "total_ha": 228064.4,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 107.9,
+        "pct": 0
+      },
+      "Aptitud media": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Aptitud baja": {
+        "ha": 0,
+        "pct": 0
+      },
+      "No apta": {
+        "ha": 227956.5,
+        "pct": 100
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "No apta"
+  },
+  "50689009": {
+    "nombre_ver": "CAMACHO",
+    "total_ha": 656.2,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Aptitud media": {
+        "ha": 656.2,
+        "pct": 100
+      },
+      "Aptitud baja": {
+        "ha": 0,
+        "pct": 0
+      },
+      "No apta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud media"
+  },
+  "50689010": {
+    "nombre_ver": "SAN ISIDRO",
+    "total_ha": 872.6,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 214.7,
+        "pct": 24.6
+      },
+      "Aptitud media": {
+        "ha": 584.1,
+        "pct": 66.9
+      },
+      "Aptitud baja": {
+        "ha": 73.8,
+        "pct": 8.5
+      },
+      "No apta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud media"
+  },
+  "50689011": {
+    "nombre_ver": "LA CASTAÑEDA",
+    "total_ha": 19549.4,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 369.3,
+        "pct": 1.9
+      },
+      "Aptitud media": {
+        "ha": 17464.4,
+        "pct": 89.3
+      },
+      "Aptitud baja": {
+        "ha": 1061.7,
+        "pct": 5.4
+      },
+      "No apta": {
+        "ha": 653.9,
+        "pct": 3.3
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud media"
+  },
+  "50689012": {
+    "nombre_ver": "CHAPARRAL",
+    "total_ha": 0,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Aptitud media": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Aptitud baja": {
+        "ha": 0,
+        "pct": 0
+      },
+      "No apta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": null
+  },
+  "50689013": {
+    "nombre_ver": "GUARANANA",
+    "total_ha": 4241.5,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 3004.1,
+        "pct": 70.8
+      },
+      "Aptitud media": {
+        "ha": 1237.4,
+        "pct": 29.2
+      },
+      "Aptitud baja": {
+        "ha": 0,
+        "pct": 0
+      },
+      "No apta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud alta"
+  },
+  "50689014": {
+    "nombre_ver": "UNION",
+    "total_ha": 7455.2,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 572,
+        "pct": 7.7
+      },
+      "Aptitud media": {
+        "ha": 6849.5,
+        "pct": 91.9
+      },
+      "Aptitud baja": {
+        "ha": 0,
+        "pct": 0
+      },
+      "No apta": {
+        "ha": 33.7,
+        "pct": 0.5
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud media"
+  },
+  "50689015": {
+    "nombre_ver": "ARIVAS",
+    "total_ha": 7247.3,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 3981.1,
+        "pct": 54.9
+      },
+      "Aptitud media": {
+        "ha": 3266.3,
+        "pct": 45.1
+      },
+      "Aptitud baja": {
+        "ha": 0,
+        "pct": 0
+      },
+      "No apta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud alta"
+  },
+  "50689016": {
+    "nombre_ver": "EL CARMEN",
+    "total_ha": 3582.3,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 1957.6,
+        "pct": 54.6
+      },
+      "Aptitud media": {
+        "ha": 1587.7,
+        "pct": 44.3
+      },
+      "Aptitud baja": {
+        "ha": 37,
+        "pct": 1
+      },
+      "No apta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud alta"
+  },
+  "50689017": {
+    "nombre_ver": "PUNTO NUEVO",
+    "total_ha": 319.2,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Aptitud media": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Aptitud baja": {
+        "ha": 319.2,
+        "pct": 100
+      },
+      "No apta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud baja"
+  },
+  "50689018": {
+    "nombre_ver": "EL LLANO",
+    "total_ha": 5277.6,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Aptitud media": {
+        "ha": 5277.6,
+        "pct": 100
+      },
+      "Aptitud baja": {
+        "ha": 0,
+        "pct": 0
+      },
+      "No apta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud media"
+  },
+  "50689019": {
+    "nombre_ver": "LLANO GRANDE",
+    "total_ha": 3940.9,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 2579.7,
+        "pct": 65.5
+      },
+      "Aptitud media": {
+        "ha": 756.5,
+        "pct": 19.2
+      },
+      "Aptitud baja": {
+        "ha": 0,
+        "pct": 0
+      },
+      "No apta": {
+        "ha": 604.7,
+        "pct": 15.3
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud alta"
+  },
+  "50689020": {
+    "nombre_ver": "LA CRISTALINA",
+    "total_ha": 44.9,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Aptitud media": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Aptitud baja": {
+        "ha": 44.9,
+        "pct": 100
+      },
+      "No apta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud baja"
+  },
+  "50689021": {
+    "nombre_ver": "CUMARALITO",
+    "total_ha": 5024,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Aptitud media": {
+        "ha": 41.6,
+        "pct": 0.8
+      },
+      "Aptitud baja": {
+        "ha": 4982.4,
+        "pct": 99.2
+      },
+      "No apta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud baja"
+  },
+  "50689022": {
+    "nombre_ver": "BRISAS DEL MANACACIAS",
+    "total_ha": 2185.4,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Aptitud media": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Aptitud baja": {
+        "ha": 2185.4,
+        "pct": 100
+      },
+      "No apta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud baja"
+  },
+  "50689023": {
+    "nombre_ver": "PUERTO CASTRO",
+    "total_ha": 4781.8,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Aptitud media": {
+        "ha": 84.1,
+        "pct": 1.8
+      },
+      "Aptitud baja": {
+        "ha": 4697.7,
+        "pct": 98.2
+      },
+      "No apta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud baja"
+  },
+  "50689024": {
+    "nombre_ver": "SANTA TERESA DEL CAMOA",
+    "total_ha": 2076.3,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Aptitud media": {
+        "ha": 366.3,
+        "pct": 17.6
+      },
+      "Aptitud baja": {
+        "ha": 1710,
+        "pct": 82.4
+      },
+      "No apta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud baja"
+  },
+  "50689025": {
+    "nombre_ver": "SIBERIA",
+    "total_ha": 4291.8,
+    "clases": {
+      "Aptitud alta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Aptitud media": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Aptitud baja": {
+        "ha": 4291.8,
+        "pct": 100
+      },
+      "No apta": {
+        "ha": 0,
+        "pct": 0
+      },
+      "Exclusión legal": {
+        "ha": 0,
+        "pct": 0
+      }
+    },
+    "dominante": "Aptitud baja"
+  }
+}

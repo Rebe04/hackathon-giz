@@ -1,0 +1,26 @@
+{
+  "actividad": "cerdos",
+  "total_ha": 594541.4,
+  "clases": {
+    "Aptitud alta": {
+      "ha": 196614.4,
+      "pct": 33.1
+    },
+    "Aptitud media": {
+      "ha": 119019,
+      "pct": 20
+    },
+    "Aptitud baja": {
+      "ha": 57611,
+      "pct": 9.7
+    },
+    "No apta": {
+      "ha": 220373.5,
+      "pct": 37.1
+    },
+    "Exclusión legal": {
+      "ha": 923.5,
+      "pct": 0.2
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "actividad": "platano",
+  "total_ha": 326409.2,
+  "clases": {
+    "Aptitud alta": {
+      "ha": 29044.8,
+      "pct": 8.9
+    },
+    "Aptitud media": {
+      "ha": 46824.8,
+      "pct": 14.3
+    },
+    "Aptitud baja": {
+      "ha": 21113.9,
+      "pct": 6.5
+    },
+    "No apta": {
+      "ha": 229419.7,
+      "pct": 70.3
+    },
+    "Exclusión legal": {
+      "ha": 6,
+      "pct": 0
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "actividad": "cacao",
+  "total_ha": 594541.4,
+  "clases": {
+    "Aptitud alta": {
+      "ha": 31463.3,
+      "pct": 5.3
+    },
+    "Aptitud media": {
+      "ha": 126275.1,
+      "pct": 21.2
+    },
+    "Aptitud baja": {
+      "ha": 138377.6,
+      "pct": 23.3
+    },
+    "No apta": {
+      "ha": 297502.2,
+      "pct": 50
+    },
+    "Exclusión legal": {
+      "ha": 923.2,
+      "pct": 0.2
+    }
+  }
+}
