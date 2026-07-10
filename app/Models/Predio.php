@@ -22,6 +22,9 @@ final class Predio extends Model
         'cadena_datos_crudos',
         'area_terreno',
         'avaluo_catastral',
+        'zona_predial',
+        'vereda_normalizada',
+        'codigo_ver',
     ];
 
     /**
@@ -33,4 +36,13 @@ final class Predio extends Model
         'area_terreno' => 'decimal:2',
         'avaluo_catastral' => 'decimal:2',
     ];
+
+    /**
+     * Decodifica la clasificación urbano/rural desde el dígito de zona
+     * del código catastral (substr posición 5, largo 2): '01' = urbano.
+     */
+    public static function zonaDesdeCodigo(string $codigo): string
+    {
+        return substr($codigo, 5, 2) === '01' ? 'urbano' : 'rural';
+    }
 }

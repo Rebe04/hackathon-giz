@@ -134,11 +134,13 @@ final class PrediosCsvSeeder extends Seeder
         }
 
         $now = now();
+        $zonaPredial = \App\Models\Predio::zonaDesdeCodigo($codigo);
 
         return [
             'codigo_catastral' => $codigo,
             'direccion' => $direccion !== '' ? $direccion : null,
             'vereda_sector' => $veredaSector,
+            'zona_predial' => $zonaPredial,
             'tipo_suelo' => $tipoSuelo,
             'cadena_datos_crudos' => $raw !== '' ? $raw : null,
             'area_terreno' => $areaTerreno,
