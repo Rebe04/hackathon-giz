@@ -1,19 +1,14 @@
 <?php
 
+use App\Http\Controllers\AptitudController;
 use App\Http\Controllers\PredioController;
 use App\Http\Controllers\ProfileController;
-use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', function () {
-    return Inertia::render('Welcome', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
+Route::get('/', [AptitudController::class, 'home'])->name('home');
+Route::get('/api/vereda/{codigoVer}', [AptitudController::class, 'vereda'])->name('aptitud.vereda');
+Route::get('/api/predio/{predio}', [AptitudController::class, 'predio'])->name('aptitud.predio');
 
 Route::get('/buscar', [PredioController::class, 'index'])->name('predios.index');
 Route::get('/predios/{predio}', [PredioController::class, 'show'])->name('predios.show');

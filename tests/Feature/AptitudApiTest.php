@@ -1,0 +1,45 @@
+<?php
+
+use App\Models\Predio;
+use Illuminate\Support\Facades\Storage;
+
+beforeEach(function () {
+    Storage::fake('public');
+    Storage::disk('public')->put('geo/aptitud_cacao_por_vereda.json', json_encode([
+        '50689001' => ['nombre_ver' => 'Piñalito', 'total_ha' => 10,
+            'clases' => ['Aptitud alta' => ['ha' => 6, 'pct' => 60]], 'dominante' => 'Aptitud alta'],
+    ]));
+});
+
+it('devuelve aptitud + agregados catastrales de una vereda', function () {
+    Predio::create([
+        'codigo_catastral' => '5068900020000000100010000000001001001',
+        'direccion' => 'LAS MILPAS VDA PINALITO', 'zona_predial' => 'rural',
+        'vereda_normalizada' => 'Piñalito', 'codigo_ver' => '50689001',
+        'tipo_suelo' => 'Agropecuario', 'area_terreno' => 50000, 'avaluo_catastral' => 1000,
+    ]);
+
+    $this->getJson('/api/vereda/50689001?actividad=cacao')
+        ->assertOk()
+        ->assertJsonPath('nombre_ver', 'Piñalito')
+        ->assertJsonPath('aptitud.dominante', 'Aptitud alta')
+        ->assertJsonPath('catastro.conteo', 1);
+});
+
+it('rechaza actividad inválida con 422', function () {
+    $this->getJson('/api/vereda/50689001?actividad=cafe')->assertStatus(422);
+});
+
+it('devuelve un predio con su vereda', function () {
+    $p = Predio::create([
+        'codigo_catastral' => '5068900020000000100010000000001001001',
+        'direccion' => 'LAS MILPAS VDA PINALITO', 'zona_predial' => 'rural',
+        'vereda_normalizada' => 'Piñalito', 'codigo_ver' => '50689001',
+        'tipo_suelo' => 'Agropecuario', 'area_terreno' => 50000, 'avaluo_catastral' => 1000,
+    ]);
+
+    $this->getJson("/api/predio/{$p->id}?actividad=cacao")
+        ->assertOk()
+        ->assertJsonPath('predio.vereda_normalizada', 'Piñalito')
+        ->assertJsonPath('vereda.codigo_ver', '50689001');
+});
