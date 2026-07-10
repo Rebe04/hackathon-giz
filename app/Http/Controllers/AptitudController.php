@@ -38,9 +38,17 @@ final class AptitudController extends Controller
         ]);
     }
 
-    public function predio(Request $request, Predio $predio): JsonResponse
+    public function predio(Request $request, string $termino): JsonResponse
     {
         $act = $this->actividadValidada($request);
+
+        $predio = $this->buscarPredio(trim($termino));
+        if ($predio === null) {
+            return response()->json([
+                'error' => 'No se encontró ningún predio con ese código catastral.',
+            ], 404);
+        }
+
         $vereda = $predio->codigo_ver !== null
             ? array_merge(['codigo_ver' => $predio->codigo_ver], (array) AptitudData::vereda($act, $predio->codigo_ver))
             : null;
@@ -59,6 +67,36 @@ final class AptitudController extends Controller
             ],
             'vereda' => $vereda,
         ]);
+    }
+
+    /**
+     * Resuelve un predio a partir de lo que el usuario escribe en el buscador.
+     * Prioridad: código catastral exacto → id interno (si es numérico corto) →
+     * prefijo del código catastral (búsqueda parcial que devuelve la primera coincidencia).
+     */
+    private function buscarPredio(string $termino): ?Predio
+    {
+        if ($termino === '') {
+            return null;
+        }
+
+        $predio = Predio::query()->where('codigo_catastral', $termino)->first();
+        if ($predio !== null) {
+            return $predio;
+        }
+
+        if (ctype_digit($termino) && strlen($termino) <= 7) {
+            $predio = Predio::query()->find((int) $termino);
+            if ($predio !== null) {
+                return $predio;
+            }
+        }
+
+        if (ctype_digit($termino) && strlen($termino) >= 6 && strlen($termino) < 37) {
+            return Predio::query()->where('codigo_catastral', 'like', $termino.'%')->first();
+        }
+
+        return null;
     }
 
     private function actividadValidada(Request $request): string

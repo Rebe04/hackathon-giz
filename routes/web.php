@@ -9,7 +9,7 @@ use Inertia\Inertia;
 
 Route::get('/', [AptitudController::class, 'home'])->name('home');
 Route::get('/api/vereda/{codigoVer}', [AptitudController::class, 'vereda'])->name('aptitud.vereda');
-Route::get('/api/predio/{predio}', [AptitudController::class, 'predio'])->name('aptitud.predio');
+Route::get('/api/predio/{termino}', [AptitudController::class, 'predio'])->name('aptitud.predio');
 Route::post('/informe', [InformeController::class, 'generar'])->name('informe.generar');
 
 Route::get('/buscar', [PredioController::class, 'index'])->name('predios.index');

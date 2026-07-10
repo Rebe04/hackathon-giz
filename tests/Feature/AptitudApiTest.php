@@ -43,3 +43,23 @@ it('devuelve un predio con su vereda', function () {
         ->assertJsonPath('predio.vereda_normalizada', 'Piñalito')
         ->assertJsonPath('vereda.codigo_ver', '50689001');
 });
+
+it('encuentra un predio por su código catastral (no por el id interno)', function () {
+    Predio::create([
+        'codigo_catastral' => '5068900020000000602130000000001001001',
+        'direccion' => 'ALEJANDRIA VDA ALTO RUBIANO', 'zona_predial' => 'rural',
+        'vereda_normalizada' => 'Piñalito', 'codigo_ver' => '50689001',
+        'tipo_suelo' => 'Agropecuario', 'area_terreno' => 80000, 'avaluo_catastral' => 2000,
+    ]);
+
+    $this->getJson('/api/predio/5068900020000000602130000000001001001?actividad=cacao')
+        ->assertOk()
+        ->assertJsonPath('predio.codigo_catastral', '5068900020000000602130000000001001001')
+        ->assertJsonPath('vereda.codigo_ver', '50689001');
+});
+
+it('devuelve 404 json cuando el código catastral no existe', function () {
+    $this->getJson('/api/predio/9999999999999999999999999999999999999?actividad=cacao')
+        ->assertStatus(404)
+        ->assertJsonPath('error', 'No se encontró ningún predio con ese código catastral.');
+});

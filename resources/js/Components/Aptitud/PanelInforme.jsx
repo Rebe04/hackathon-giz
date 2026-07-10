@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { fetchVereda, fetchPredio, generarInforme } from '@/lib/aptitud';
 
-export default function PanelInforme({ actividad, vereda }) {
+export default function PanelInforme({ actividad, vereda, onPredioEncontrado }) {
     const [detalle, setDetalle] = useState(null);
     const [predioId, setPredioId] = useState('');
     const [predio, setPredio] = useState(null);
@@ -19,9 +19,18 @@ export default function PanelInforme({ actividad, vereda }) {
     }, [vereda, actividad]);
 
     const buscarPredio = () => {
-        if (!predioId) return;
+        const termino = predioId.trim();
+        if (!termino) return;
         setError('');
-        fetchPredio(predioId, actividad).then((d) => setPredio(d)).catch(() => setError('Predio no encontrado.'));
+        fetchPredio(termino, actividad)
+            .then((d) => {
+                setPredio(d);
+                onPredioEncontrado?.(d);
+            })
+            .catch((e) => {
+                setPredio(null);
+                setError(e?.response?.data?.error || 'No se encontró ningún predio con ese código catastral.');
+            });
     };
 
     const pedirInforme = (nivel, id) => {
@@ -34,13 +43,15 @@ export default function PanelInforme({ actividad, vereda }) {
 
     return (
         <div className="mt-6 border-t pt-4">
-            <h2 className="mb-2 text-sm font-semibold text-gray-700">Consulta por sector o predio</h2>
+            <h2 className="mb-1 text-sm font-semibold text-gray-700">Buscar predio</h2>
+            <p className="mb-2 text-xs text-gray-500">Escribe el código catastral (37 dígitos) o parte de él.</p>
 
             <div className="mb-3 flex gap-2">
                 <input
                     value={predioId}
                     onChange={(e) => setPredioId(e.target.value)}
-                    placeholder="ID de predio"
+                    onKeyDown={(e) => e.key === 'Enter' && buscarPredio()}
+                    placeholder="Código catastral, ej. 5068900020000000602130000000001001001"
                     className="w-full rounded border-gray-300 text-sm"
                 />
                 <button type="button" onClick={buscarPredio}
@@ -53,6 +64,9 @@ export default function PanelInforme({ actividad, vereda }) {
                     <div>{predio.predio.direccion} · {predio.predio.zona_predial}</div>
                     <div>Vereda: {predio.predio.vereda_normalizada || '—'}</div>
                     <div>Uso actual: {predio.predio.tipo_suelo} · {predio.predio.area_terreno} m²</div>
+                    {predio.predio.codigo_ver
+                        ? <div className="mt-1 text-green-700">📍 Ubicado en el mapa (nivel vereda).</div>
+                        : <div className="mt-1 text-amber-600">Sin vereda oficial DANE asignada: solo se analiza a nivel municipal.</div>}
                     <button type="button" disabled={cargando}
                             onClick={() => pedirInforme('predio', String(predio.predio.id))}
                             className="mt-2 rounded bg-green-700 px-3 py-1 text-white disabled:opacity-50">
